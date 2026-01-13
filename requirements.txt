@@ -3,3 +3,7 @@ langchain
 chromadb # Vector storage
 pytest
 boto3
+torch
+transformers
+sentence-transformers
+langchain-community
