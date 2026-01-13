@@ -10,7 +10,8 @@ from get_embedding_function import get_embedding_function
 from langchain_community.vectorstores import Chroma
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO,
+                    format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 CHROMA_PATH = "chroma"
@@ -23,14 +24,15 @@ def main():
     parser.add_argument("--reset", action="store_true",
                         help="Reset the database.")
     args = parser.parse_args()
-    
+
     if args.reset:
         logger.info("Clearing Database")
         clear_database()
 
     # Verify data directory exists
     if not os.path.exists(DATA_PATH):
-        logger.error(f"Data directory '{DATA_PATH}' does not exist. Please create it and add PDF files.")
+        logger.error(
+            f"Data directory '{DATA_PATH}' does not exist. Please create it and add PDF files.")
         return
 
     # Create (or update) the data store.
@@ -39,7 +41,7 @@ def main():
         if not documents:
             logger.warning("No documents found in the data directory.")
             return
-        
+
         logger.info(f"Loaded {len(documents)} documents")
         chunks = split_documents(documents)
         logger.info(f"Split into {len(chunks)} chunks")
@@ -141,11 +143,13 @@ def add_to_chroma(chunks: list[Document]):
             chunk.page_content = cleaned_content
             cleaned_chunks.append(chunk)
         except Exception as e:
-            logger.warning(f"Error cleaning chunk from {chunk.metadata.get('source', 'unknown')}: {str(e)}")
+            logger.warning(
+                f"Error cleaning chunk from {chunk.metadata.get('source', 'unknown')}: {str(e)}")
             continue  # Skip problematic chunks
 
     if not cleaned_chunks:
-        logger.warning("No chunks were successfully cleaned. Aborting database update.")
+        logger.warning(
+            "No chunks were successfully cleaned. Aborting database update.")
         return
 
     # Load the existing database.
@@ -162,11 +166,13 @@ def add_to_chroma(chunks: list[Document]):
 
     # Add or Update the documents.
     try:
-        existing_items = db.get(include=[])  # IDs are always included by default
+        # IDs are always included by default
+        existing_items = db.get(include=[])
         existing_ids = set(existing_items["ids"])
         logger.info(f"Number of existing documents in DB: {len(existing_ids)}")
     except Exception as e:
-        logger.warning(f"Could not retrieve existing items from DB: {str(e)}. Assuming empty database.")
+        logger.warning(
+            f"Could not retrieve existing items from DB: {str(e)}. Assuming empty database.")
         existing_ids = set()
 
     # Only add documents that don't exist in the DB.
@@ -181,7 +187,8 @@ def add_to_chroma(chunks: list[Document]):
         try:
             db.add_documents(new_chunks, ids=new_chunk_ids)
             db.persist()
-            logger.info(f"Successfully added {len(new_chunks)} new chunks to database")
+            logger.info(
+                f"Successfully added {len(new_chunks)} new chunks to database")
         except Exception as e:
             logger.error(f"Error adding documents to database: {str(e)}")
             raise
@@ -227,7 +234,8 @@ def clear_database():
             logger.error(f"Error clearing database: {str(e)}")
             raise
     else:
-        logger.info(f"Database directory {CHROMA_PATH} does not exist, nothing to clear")
+        logger.info(
+            f"Database directory {CHROMA_PATH} does not exist, nothing to clear")
 
 
 if __name__ == "__main__":

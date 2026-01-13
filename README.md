@@ -52,6 +52,24 @@ To query the database:
 python query_data.py "What skills does the candidate have?"
 ```
 
+Additional query options:
+
+```bash
+# Specify number of results to return
+python query_data.py "What programming languages are mentioned?" --top-k 3
+
+# Show similarity scores for each result
+python query_data.py "What work experience is described?" --show-scores
+```
+
+## Testing
+
+Run the test suite to verify the system works correctly:
+
+```bash
+python test_rag.py
+```
+
 ## Purpose
 
 This system is part of a larger recruitment platform (Chebka) and serves as an AI-powered CV analysis component that can extract and process information from resumes for automated matching and evaluation.
