@@ -34,6 +34,7 @@ This project is designed to analyze CV documents using advanced NLP techniques. 
 ## Setup
 
 1. Install dependencies: `pip install -r requirements.txt`
+
 - Place CV PDF files in the `data/` directory
 - Run `python populate_database.py` to process and store the CVs
 - Query the database using `python query_data.py "your question here"`
