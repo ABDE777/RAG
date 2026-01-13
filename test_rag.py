@@ -21,9 +21,10 @@ def test_cv_skills_extraction():
     """Test that the system can extract skills from CVs."""
     # This test checks if the database has been populated
     if not os.path.exists(CHROMA_PATH):
-        print(f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
+        print(
+            f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
         return
-    
+
     # Test query for skills
     response = query_rag("What technical skills are mentioned in the CVs?")
     assert isinstance(response, str)
@@ -35,9 +36,10 @@ def test_cv_skills_extraction():
 def test_cv_experience_extraction():
     """Test that the system can extract work experience from CVs."""
     if not os.path.exists(CHROMA_PATH):
-        print(f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
+        print(
+            f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
         return
-    
+
     # Test query for work experience
     response = query_rag("What work experience is described in the CVs?")
     assert isinstance(response, str)
@@ -49,11 +51,13 @@ def test_cv_experience_extraction():
 def test_cv_education_extraction():
     """Test that the system can extract education information from CVs."""
     if not os.path.exists(CHROMA_PATH):
-        print(f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
+        print(
+            f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
         return
-    
+
     # Test query for education
-    response = query_rag("What educational qualifications are mentioned in the CVs?")
+    response = query_rag(
+        "What educational qualifications are mentioned in the CVs?")
     assert isinstance(response, str)
     assert len(response) > 0
     assert "Error:" not in response
@@ -77,10 +81,10 @@ def test_nonexistent_database():
     # Temporarily rename the chroma directory if it exists
     original_path = CHROMA_PATH
     backup_path = CHROMA_PATH + "_backup"
-    
+
     if os.path.exists(original_path):
         os.rename(original_path, backup_path)
-    
+
     try:
         response = query_rag("Test query for missing database")
         assert isinstance(response, str)
@@ -95,12 +99,14 @@ def test_nonexistent_database():
 def test_similarity_scoring():
     """Test that similarity scoring works correctly."""
     if not os.path.exists(CHROMA_PATH):
-        print(f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
+        print(
+            f"Warning: Database at {CHROMA_PATH} does not exist. Please run populate_database.py first.")
         return
-    
+
     # Test query with similarity scores
     from query_data import query_rag
-    response = query_rag("What programming languages are mentioned?", top_k=3, show_scores=True)
+    response = query_rag(
+        "What programming languages are mentioned?", top_k=3, show_scores=True)
     assert isinstance(response, str)
     assert len(response) > 0
     assert "Score" in response or "Error:" not in response
@@ -110,7 +116,7 @@ def test_similarity_scoring():
 def run_all_tests():
     """Run all tests and report results."""
     print("Running CV Analyzer Tests...")
-    
+
     tests = [
         test_cv_skills_extraction,
         test_cv_experience_extraction,
@@ -119,10 +125,10 @@ def run_all_tests():
         test_nonexistent_database,
         test_similarity_scoring
     ]
-    
+
     passed = 0
     failed = 0
-    
+
     for test_func in tests:
         try:
             print(f"\nRunning {test_func.__name__}...")
@@ -132,7 +138,7 @@ def run_all_tests():
         except Exception as e:
             print(f"✗ {test_func.__name__} FAILED: {str(e)}")
             failed += 1
-    
+
     print(f"\n\nTest Results: {passed} passed, {failed} failed")
     return failed == 0
 
