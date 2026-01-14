@@ -2,11 +2,4 @@
 .DS_Store
 backup
 chroma
-node_modules/
-__pycache__/
-data/
-*.log
-.env
-venv/
-*.sqlite
-*.db
+node_modules
