@@ -1,0 +1,28 @@
+Titre du projet
+CV Analyzer RAG — Moteur d’Analyse Sémantique de CV (Python / LangChain / ChromaDB)
+
+Description
+Conception d’un pipeline Retrieval-Augmented Generation (RAG) local dédié à l’extraction, au nettoyage et à la recherche sémantique sur des CV au format PDF pour faciliter le matching candidat-poste (brique IA de l’écosystème Chebka).
+
+Fonctionnalités principales :
+• Ingestion & nettoyage OCR/PDF : extraction de texte fiable avec correction des artefacts courants des PDF.
+• Embeddings locaux & confidentialité : génération d’embeddings vectoriels exécutée localement (get_embedding_function.py) et indexation dans ChromaDB.
+• Recherche sémantique configurable : requêtage CLI avec paramètres --top-k, affichage des scores de similarité (--show-scores) et réinitialisation de base (--reset).
+• Tests automatisés : suite test_rag.py validant la pertinence des réponses extraites.
+
+Date de début
+13/01/2026
+
+Date de fin
+14/01/2026
+
+Technologies utilisées
+Python, LangChain, ChromaDB, Vector Embeddings (Local), RAG (Retrieval-Augmented Generation), NLP, Traitement PDF / OCR
+
+Ajouter une compétence...
+- Python
+- RAG (Retrieval-Augmented Generation)
+- LangChain
+- ChromaDB (Vector Database)
+- NLP & Recherche sémantique
+- Intelligence Artificielle
